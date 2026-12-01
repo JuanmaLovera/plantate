@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantate · A Todo Pulmón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: campaña ciudadana de ATP, cálida y directa, con números honestos.
+   IDEA: la plataforma del Programa (sección 7 del plan): aportar, seguir cada árbol y ver el avance en vivo.
+   PICTURE: mapa histórico animado de las plantaciones de ATP; contador con metas; flujo de plantar con certificado en vivo.
+   COLOUR and TYPE: verde monte dominante, blanco, rosa lapacho de acento; Sora para títulos, Inter para texto.
+   LAYOUT: héroe con foto, contadores, plantar en 4 pasos, seguimiento, sumate, bosques y niveles, empresas, mapa, impacto, transparencia, comentarios. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a12);--ink:light-dark(#14231a,#e9f1ea);--soft:light-dark(#4c5f52,#a9bcad);
+--green:#1f5a33;--green2:#2f7d45;--leaf:#7bae37;--pale:light-dark(#eef5ea,#132619);--line:light-dark(#d6e3d3,#24402c);
+--pink:#e0559a;--pinkd:#b83a7a;--card:light-dark(#ffffff,#16291c);--hi:light-dark(#1f5a33,#9fd36b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.intro{max-width:62ch;color:var(--soft);margin-top:12px;font-size:17px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pk{background:var(--pink);color:#fff}.pk:hover{background:var(--pinkd)}
+.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.ol{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:light-dark(#fff1d6,#3a2f12);color:light-dark(#7a4b00,#ffd58a);vertical-align:middle;white-space:nowrap}
+.cm{font:500 14px Inter;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.cm:hover{color:var(--ink);border-color:var(--soft)}
+/* banner */
+.proto{background:#10291a;color:#cfe0cf;font-size:13px;text-align:center;padding:7px 16px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--green);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:9px max(5vw,16px)}
+.logo{font:800 22px Sora,sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.chip{display:inline-block;background:#fff;border-radius:12px;padding:5px 10px}
+.atp{height:32px;width:auto;display:block}
+.sep{width:1px;height:28px;background:rgba(255,255,255,.4)}
+nav .links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;opacity:.9}nav .links a:hover{opacity:1;text-decoration:underline}
+/* hero */
+.hero{background:var(--green);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(56px,9vw,108px);letter-spacing:-.02em}
+.hero .sub{font:600 clamp(17px,2vw,21px)/1.35 Sora,sans-serif;color:#cfe6c2;margin:12px 0 18px;max-width:30ch}
+.hero .lead{font-size:17px;max-width:46ch;color:#e6f1e2}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 clamp(30px,5vw,60px)}
+.photo{margin:0 0 clamp(30px,5vw,60px);position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);aspect-ratio:4/5;max-height:620px;width:100%}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.hmap{margin:0 0 clamp(30px,5vw,60px);background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:18px 18px 14px;display:grid;gap:10px}
+.hm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hm-top b{display:block;font:800 clamp(36px,5vw,52px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.hm-top span{display:block;font-size:14px;color:#cfe6c2;margin-top:4px}
+.hm-play{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:14px;cursor:pointer;flex:none}
+.hm-fig{position:relative;aspect-ratio:1/1.04;width:100%;overflow:hidden;border-radius:12px}
+.hm-fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.hmap input[type=range]{width:100%;accent-color:var(--pink);height:28px}
+.hm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#e6f1e2}
+.hm-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.hmap figcaption{font-size:13px;color:#cfe6c2}
+.hmap figcaption a{color:#fff}
+.photo2{margin:0;border-radius:18px;overflow:hidden;position:relative}
+.photo2 img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:50% 55%}
+.photo2 figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.tt{display:inline-block;line-height:1;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(#5e9e2f 0 42.5%,#9a6a3a 42.5%)}
+/* counters */
+.counters{background:var(--pale)}
+.ct-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.kicker{font-weight:600;color:var(--green2);margin-bottom:6px}
+:root[data-theme=dark] .kicker{color:var(--leaf)}
+.big{font:800 clamp(44px,7vw,78px)/1 Sora,sans-serif;color:var(--hi);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{position:relative;height:30px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin:40px 0 44px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--green2),var(--leaf));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.mark{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);border-radius:2px}
+.mark span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600}
+.mark .t{top:-24px}.mark .b{bottom:-24px;font-weight:500;color:var(--soft)}
+.mark.end{right:0}.mark.end span{left:auto;right:0;transform:none}
+.mark.be{background:var(--pink)}.mark.be .t{color:var(--pinkd)}
+.status{padding:14px 16px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:15px}
+.status strong{color:var(--pinkd)}
+.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:28px}
+.stat{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 0 0 1px var(--line)}
+.stat b{display:block;font:700 24px Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+/* plant flow */
+.flow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,48px);margin-top:32px;align-items:start}
+.step{border-top:1px solid var(--line);padding:22px 0}
+.step:first-child{border-top:0;padding-top:0}
+.step h3{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font:700 15px Sora;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt{text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.opt b{display:block;font:600 15px Inter}
+.opt small{color:var(--soft);font-size:13px;line-height:1.3;display:block;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--green2);background:var(--pale)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.qty button{width:48px;height:48px;border:0;background:transparent;color:var(--ink);font:600 22px Inter;cursor:pointer}
+.qty input{width:80px;height:48px;border:0;text-align:center;font:700 18px Sora;background:transparent;color:var(--ink)}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.fld input,.fld select,.fld textarea{min-height:46px;font:16px Inter;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.fld textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter;cursor:pointer;min-height:40px}
+.pill[aria-pressed=true]{border-color:var(--pink);background:light-dark(#fdeef5,#3a1428)}
+.hide{display:none!important}
+/* certificate */
+.cert{position:sticky;top:90px;border-radius:22px;background:var(--card);box-shadow:0 10px 30px rgba(20,60,30,.14),0 0 0 1px var(--line);overflow:hidden}
+.cert .top{background:var(--green);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cert .top b{font:800 20px Sora}
+.cert .body{padding:20px;display:grid;gap:12px}
+.cert .who{font:700 22px/1.2 Sora}
+.cert .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.cert .line span:first-child{color:var(--soft)}
+.cert .line span:last-child{text-align:right;font-weight:600}
+.cert .qrrow{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--soft)}
+.cert .qrrow img{width:84px;height:84px;border-radius:8px;background:#fff;padding:4px}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total b{font:800 30px Sora;white-space:nowrap}.total span{color:var(--soft);font-size:14px;white-space:nowrap}
+.note{font-size:13px;color:var(--soft)}
+/* timeline */
+.track{background:var(--green);color:#fff}
+.tl{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.tl li{position:relative;padding:44px 10px 0 0}
+.tl li::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:rgba(255,255,255,.25)}
+.tl li.done::before{background:var(--leaf)}
+.tl li::after{content:"";position:absolute;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--leaf)}
+.tl li.now::after{background:var(--pink);border-color:#fff;box-shadow:0 0 0 6px rgba(224,85,154,.35)}
+.tl b{display:block;font:700 16px Sora}
+.tl span{font-size:14px;color:#cfe6c2;display:block;margin-top:4px}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.trk img{width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
+/* join */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{border-radius:20px;padding:22px;background:var(--pale);display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--soft);font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.ico{width:44px;height:44px}
+/* groups */
+.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
+.lvl{border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:14px}
+.lvl b{display:block;font:700 17px Sora}
+.lvl small{display:block;color:var(--soft);font-size:13px;line-height:1.35;margin-top:4px}
+.lvl i{font-style:normal;display:block;font-size:13px;margin-top:8px}
+.rank{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:0 0 0 1px var(--line)}
+.rank .r{font:700 15px Sora;color:var(--soft)}
+.rank .bar2{height:6px;border-radius:4px;background:var(--leaf);margin-top:6px}
+.rank b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* company */
+.co{background:var(--pale)}
+.pkg b.p{display:block;font:800 24px Sora;white-space:nowrap}
+.allies{margin-top:24px;font-size:15px;color:var(--soft)}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.mapgrid img{width:100%;border-radius:18px;box-shadow:0 0 0 1px var(--line)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.figs div{border-left:4px solid var(--leaf);padding:4px 0 4px 14px}
+.figs b{display:block;font:800 28px Sora;white-space:nowrap}
+.figs small{color:var(--soft)}
+.links2{display:flex;gap:10px;flex-wrap:wrap}
+/* impact */
+.imp{background:var(--green);color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:28px}
+.calc input[type=range]{width:100%;accent-color:var(--pink);height:32px}
+.calc .n{font:800 clamp(40px,6vw,64px)/1 Sora}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res div{background:rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.res b{display:block;font:800 28px Sora;white-space:nowrap}
+.res small{color:#cfe6c2;font-size:14px}
+.imp .note{color:#cfe6c2;margin-top:16px}
+/* transparency */
+.split{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:20px 0 10px}
+.split div{display:flex;align-items:center;padding:0 12px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.legend{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* feedback */
+.fb{background:var(--pale)}
+.fbgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.stars{display:flex;gap:6px}
+.stars button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 16px Sora;cursor:pointer}
+.stars button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.formbox{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 0 0 1px var(--line);display:grid;gap:14px}
+.msg{font-weight:600;color:var(--green2);min-height:1.4em}
+/* toast */
+.toast{position:fixed;left:16px;bottom:16px;z-index:30;max-width:min(360px,calc(100vw - 100px));background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.22),0 0 0 1px var(--line);padding:12px 40px 12px 14px;display:flex;gap:12px;align-items:center;transform:translateY(140%);opacity:0;transition:transform .45s,opacity .45s}
+.toast.on{transform:none;opacity:1}
+.toast .av{width:38px;height:38px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font:700 15px Sora;flex:none}
+.toast p{font-size:14px;line-height:1.35}
+.toast small{color:var(--soft);font-size:12px}
+.toast .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;background:transparent;color:var(--soft);font-size:18px;cursor:pointer}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.dlg .formbox{width:min(520px,100%);max-height:90vh;overflow:auto}
+footer{background:#10291a;color:#cfe0cf;font-size:15px}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:flex-end}
+footer strong{color:#fff;font-family:Sora}
+.flogo{height:50px;width:auto;display:block}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.lv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.hmap{margin-bottom:32px}.hero .wrap,.ct-top,.flow,.trk,.mapgrid,.calc,.fbgrid{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.cert{position:static}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.res{grid-template-columns:minmax(0,1fr)}.mark .b{display:none}nav .btn{display:none}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.toast{bottom:84px;max-width:calc(100vw - 32px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="proto">Prototipo para la presentación al directorio · los números y nombres son de ejemplo · el pago en línea se habilita en marzo de 2027</div>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><span class="chip"><img src="logo_atp.png" alt="A Todo Pulmón Paraguay Respira" class="atp"></span><span class="sep" aria-hidden="true"></span><span>Plan<span class="tt">t</span>ate</span></a>
+  <div class="links"><a href="#plantar">Plantá</a><a href="#seguimiento">Seguí tu árbol</a><a href="#sumate">Sumate</a><a href="#bosques">Bosques</a><a href="#empresas">Empresas</a><a href="#mapa">Mapa</a><a href="#transparencia">Transparencia</a></div>
+  <a class="btn pk" href="#plantar" style="min-height:42px">Plantá un árbol</a>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+  <div>
+    <h1>Plan<span class="tt">t</span>ate</h1>
+    <p class="sub">Programa Nacional de Restauración de Bosques Nativos</p>
+    <p class="lead">Cada año plantamos árboles nativos en terrenos reales del Bosque Atlántico. Elegís dónde, nosotros lo plantamos y lo cuidamos tres años, y vos seguís cómo crece en el mapa.</p>
+    <div class="cta"><a class="btn pk" href="#plantar">Plantá un árbol · USD 8</a><a class="btn gh" href="#sumate">Sumá espacio, plantines o tiempo</a></div>
+  </div>
+  <figure class="hmap" id="hmap" aria-label="Mapa animado de las plantaciones de ATP entre 2009 y 2026">
+    <div class="hm-top"><div><b id="hmYear">2009</b><span id="hmCount">Cargando el mapa…</span></div>
+      <button class="hm-play" id="hmPlay" aria-label="Pausar">❚❚</button></div>
+    <div class="hm-fig"><canvas id="hmCanvas"></canvas></div>
+    <input type="range" id="hmRange" min="2009" max="2026" value="2009" step="1" aria-label="Año">
+    <div class="hm-leg"><span style="--c:#ffffff">Institucional (ATP)</span><span style="--c:#9fd36b">Proyectos</span><span style="--c:#f2b84b">Paraguay Planta</span><span style="--c:#6cc4d4">Corporativas</span></div>
+    <figcaption>Mapa histórico de plantaciones de ATP, 2009-2026 · <a href="https://juanmalovera.github.io/hist-rico-plantaciones-atp/" target="_blank" rel="noopener">abrir el mapa completo</a></figcaption>
+  </figure>
+</div></header>
+
+<section class="counters band" id="contador"><div class="wrap">
+  <div class="ct-top">
+    <div>
+      <p class="kicker">Aportes 2027 · en vivo</p>
+      <div class="big" id="raised">USD 0</div>
+      <p style="color:var(--soft);margin-top:6px" id="raisedTrees">0 árboles aportados</p>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Avance hacia la meta anual" aria-valuemin="0" aria-valuemax="400000" id="bar" aria-valuenow="0">
+    <div class="fill" id="fill"></div>
+    <div class="mark be" id="markBe"><span class="t">Meta mínima</span><span class="b">USD 154.400 · 19.300 árboles</span></div>
+    <div class="mark end"><span class="t">Meta anual 2027</span><span class="b">USD 400.000 · 50.000 árboles</span></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<section class="band" id="plantar"><div class="wrap">
+  <div class="head"><div><h2>Plantá un árbol</h2><p class="intro">USD 8 por árbol, aprox. Gs 47.000. Incluye plantín nativo, plantación, tres años de mantenimiento y monitoreo satelital.</p></div><button class="cm" data-sec="Plantá un árbol">Comentar esta sección</button></div>
+  <div class="flow">
+    <div>
+      <div class="step">
+        <h3><span class="num">1</span>Elegí dónde</h3>
+        <div class="opts" id="sites"></div>
+      </div>
+      <div class="step">
+        <h3><span class="num">2</span>Cuántos y qué especie</h3>
+        <div class="row">
+          <div class="qty"><button id="minus" aria-label="Menos">−</button><input id="qty" type="number" min="1" max="100000" value="5" inputmode="numeric" aria-label="Cantidad de árboles"><button id="plus" aria-label="Más">+</button></div>
+          <div class="pills" id="quick"><button class="pill" data-n="1">1</button><button class="pill" data-n="10">10</button><button class="pill" data-n="50">50</button><button class="pill" data-n="1111">1 ha</button></div>
+        </div>
+        <label class="fld" style="margin-top:14px">Especie (hasta 10 árboles; el resto va en mezcla nativa)
+          <select id="sp"><option>Mezcla nativa (recomendada)</option><option>Lapacho</option><option>Yvyra pytã</option><option>Timbó</option><option>Cedro</option><option>Guajayvi</option><option>Ka'a oveti</option><option>Ñangapiry</option><option>Ingá</option></select>
+        </label>
+        <p class="note hide" id="spNote" style="margin-top:8px"></p>
+      </div>
+      <div class="step">
+        <h3><span class="num">3</span>¿Para quién?</h3>
+        <div class="opts" id="who">
+          <button class="opt" data-w="yo" aria-pressed="true"><b>Para mí</b><small>Queda en tu perfil</small></button>
+          <button class="opt" data-w="regalo" aria-pressed="false"><b>Es un regalo</b><small>Certificado con su nombre</small></button>
+          <button class="opt" data-w="grupo" aria-pressed="false"><b>Bosque grupal</b><small>Familia, colegio, empresa, amigos</small></button>
+        </div>
+        <div id="wYo" style="margin-top:14px" class="grid2">
+          <label class="fld">Tu nombre<input id="nm" placeholder="María González" autocomplete="name"></label>
+          <label class="fld">Mostrar mi nombre en la página<select id="pub"><option value="si">Sí, como «María G.»</option><option value="no">No, aporte anónimo</option></select></label>
+        </div>
+        <div id="wRegalo" class="hide" style="margin-top:14px;display:grid;gap:12px">
+          <div class="pills" id="occ"><button class="pill" aria-pressed="true">Cumpleaños</button><button class="pill">Nacimiento</button><button class="pill">Casamiento</button><button class="pill">En memoria</button><button class="pill">Día de la madre</button><button class="pill">Regalo corporativo</button></div>
+          <div class="grid2"><label class="fld">Para<input id="to" placeholder="Nombre de quien lo recibe"></label><label class="fld">Enviar por<select><option>Correo</option><option>WhatsApp</option></select></label></div>
+          <label class="fld">Mensaje<textarea id="msg" placeholder="¡Feliz cumple! Este árbol va a crecer con vos."></textarea></label>
+        </div>
+        <div id="wGrupo" class="hide" style="margin-top:14px;display:grid;gap:12px">
+          <div class="pills" id="gmode"><button class="pill" aria-pressed="true" data-g="new">Crear uno nuevo</button><button class="pill" data-g="join">Sumarme a uno existente</button></div>
+          <label class="fld" id="gname">Nombre del bosque<input id="gn" placeholder="Bosque «Promo 2026»"></label>
+        </div>
+      </div>
+      <div class="step">
+        <h3><span class="num">4</span>Pagá y recibí tu certificado</h3>
+        <p class="note" style="font-size:15px">Pago en línea con Sudameris Bank (tarjeta o transferencia). Al instante te llega el certificado con un QR que abre la ficha de tu árbol. Si aportás fuera de temporada, la ficha te avisa cuándo se planta.</p>
+      </div>
+    </div>
+    <aside class="cert" aria-live="polite">
+      <div class="top"><b>Certificado Plantate</b><span class="chip" style="padding:3px 8px"><img src="logo_atp.png" alt="" style="height:24px;display:block"></span></div>
+      <div class="body">
+        <p class="note" id="cFor">Árboles nativos plantados por</p>
+        <p class="who" id="cWho">María G.</p>
+        <div class="line"><span>Árboles</span><span id="cN">5</span></div>
+        <div class="line"><span>Especie</span><span id="cSp">Mezcla nativa</span></div>
+        <div class="line"><span>Sitio</span><span id="cSite">Sitio prioritario 2027</span></div>
+        <div class="line"><span>Temporada</span><span id="cSeason">Otoño 2027 · marzo y abril</span></div>
+        <div class="line hide" id="cGroupL"><span>Bosque grupal</span><span id="cGroup"></span></div>
+        <div class="qrrow"><img src="qr.png" alt="Código QR de ejemplo"><span>Escaneá para ver la ficha del árbol: estado, ubicación y fotos satelitales.</span></div>
+        <div class="total"><b id="tot">USD 40</b><span id="totGs">≈ Gs 235.000</span></div>
+        <button class="btn pk" id="go">Aportar</button>
+        <p class="note">Vista previa: este botón simula el aporte y mueve el contador.</p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="track band" id="seguimiento"><div class="wrap">
+  <div class="trk">
+    <div>
+      <div class="head"><h2>Seguí tu árbol hasta que sea bosque</h2></div>
+      <p class="intro" style="color:#d9ead3">Cada árbol está asociado a un lote, una temporada y un sitio real. Su ficha muestra en qué etapa está, con visitas de campo y seguimiento satelital cada tres meses.</p>
+      <button class="cm" data-sec="Seguimiento del árbol" style="color:#cfe6c2;border-color:rgba(255,255,255,.3);margin-top:18px">Comentar esta sección</button>
+    </div>
+    <img src="foto_arbol.jpg" alt="Árbol nativo recién plantado por el equipo de A Todo Pulmón" loading="lazy">
+  </div>
+  <ol class="tl">
+    <li class="done"><b>En vivero</b><span>Aportado, esperando temporada</span></li>
+    <li class="done now"><b>Plantado</b><span>Con fecha, sitio y foto</span></li>
+    <li><b>Año 1</b><span>Reposición de pérdidas</span></li>
+    <li><b>Año 2</b><span>Limpiezas y control</span></li>
+    <li><b>Año 3</b><span>Último mantenimiento</span></li>
+    <li><b>Establecido</b><span>Monitoreo satelital por 10 años</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="sumate"><div class="wrap">
+  <div class="head"><div><h2>Otras formas de sumarte</h2><p class="intro">Todo entra por esta página: dinero, espacio, plantines y tiempo. Las inscripciones están abiertas todo el año.</p></div><button class="cm" data-sec="Otras formas de sumarte">Comentar esta sección</button></div>
+  <div class="cards">
+    <div class="card">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2f7d45"/><path d="M8 32c8-6 14-6 20-2s8 2 12 0M12 22l8-6 8 6 8-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Sumá tu espacio</h3>
+      <p>¿Tenés un campo, una chacra o un espacio libre desde 0,5 ha? Seguís siendo el dueño: vos ponés el lugar; ATP pone plantines, plantación, cercado si hace falta y tres años de cuidado. Convenio de 10 años.</p>
+      <ul><li>Marcás tu lote en el mapa y completás el formulario</li><li>Ningún espacio se descarta: entra a un ranking</li><li>Seguís el estado: recibido, visita, seleccionado, plantado</li></ul>
+      <a class="btn ol" href="#sumate">Ofrecer mi espacio</a>
+    </div>
+    <div class="card">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#b07b3e"/><circle cx="24" cy="24" r="11" stroke="#fff" stroke-width="3" fill="none"/><path d="M24 18v7l4 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <h3>Doná tu tiempo</h3>
+      <p>Jornadas de plantación y mantenimiento. Registramos tus horas y suman a tu nivel. También voluntariado corporativo.</p>
+      <ul><li>21 de marzo · Paraguay Planta, Día de los Bosques</li><li>Marzo y abril · plantación de otoño</li><li>21 de septiembre · Paraguay Planta de primavera</li></ul>
+      <a class="btn ol" href="#sumate">Anotarme</a>
+    </div>
+    <div class="card">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#7bae37"/><path d="M24 36V22M24 24c0-6 5-9 10-9 0 6-5 9-10 9ZM24 28c0-5-4-7-9-7 0 5 4 7 9 7Z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+      <h3>Doná plantines o insumos</h3>
+      <p>Para viveros y empresas que aportan en especie: plantines, transporte, maquinaria, hidrogel. Se registran como árboles equivalentes.</p>
+      <ul><li>Plantines nativos</li><li>Transporte y maquinaria</li><li>Insumos de plantación</li></ul>
+      <a class="btn ol" href="#sumate">Ofrecer un aporte</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;background:var(--card);box-shadow:0 0 0 1px var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px">
+    <div style="flex:1 1 320px"><h3>Socio del bosque <span class="tag">Desde septiembre 2027</span></h3><p style="margin-top:6px">Desde USD 8 por mes con débito automático. Adoptás árboles concretos y cada año recibís fotos y datos de cómo crecen.</p></div>
+    <div class="pills"><span class="pill">USD 8/mes · 1 árbol</span><span class="pill">USD 16/mes · 2 árboles</span><span class="pill">USD 40/mes · 5 árboles</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="bosques" style="background:var(--pale)"><div class="wrap">
+  <div class="head"><div><h2>Bosques grupales y niveles</h2><p class="intro">Un bosque grupal reúne los árboles de varias personas bajo un nombre, con página, contador y mapa propios. Cada aporte, jornada y amigo invitado suma puntos. <span class="tag">Desde septiembre 2027</span></p></div><button class="cm" data-sec="Bosques grupales y niveles">Comentar esta sección</button></div>
+  <div class="lv" id="levels"></div>
+  <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:28px">
+    <div><h3>Ranking de bosques grupales</h3><ol class="rank" id="rankG"></ol></div>
+    <div><h3>Reto de la temporada</h3><p class="note" style="font-size:15px;margin-top:8px">100.000 árboles antes del 21 de septiembre. Las insignias se ganan por el primer árbol, el primer regalo, plantar en tres departamentos, la primera jornada, invitar a cinco amigos y llegar a un año como socio.</p><ol class="rank" id="rankC"></ol></div>
+  </div>
+</div></section>
+
+<section class="co band" id="empresas" style="background:var(--bg)"><div class="wrap">
+  <div class="head"><div><h2>Empresas que se plantan</h2><p class="intro">Paquetes con sitio identificado, jornada con tu equipo y reporte de impacto con imagen satelital. Ranking de empresas y reporte descargable.</p></div><button class="cm" data-sec="Empresas">Comentar esta sección</button></div>
+  <div class="cards">
+    <div class="card pkg"><small>Hectárea patrocinada</small><b class="p">USD 8.900</b><p>1.111 árboles nativos, placa en el sitio, jornada de voluntariado y reporte de impacto.</p></div>
+    <div class="card pkg"><small>Bosque corporativo</small><b class="p">Desde 5 ha</b><p>Un bosque con el nombre de tu empresa, página propia y reporte anual con imagen satelital.</p></div>
+    <div class="card pkg"><small>Árbol por producto</small><b class="p">Según acuerdo</b><p>Un código impreso en tu producto que el cliente activa en esta página y suma un árbol.</p></div>
+  </div>
+  <p class="allies">Tienda Plantate <span class="tag">Desde septiembre 2027</span> · termos, guampas, remeras, kits de semillas y productos del Vivero Escuela con árboles incluidos, también en puntos de venta de aliados.</p>
+</div></section>
+
+<section class="band" id="mapa" style="background:var(--pale)"><div class="wrap mapgrid">
+  <div>
+    <div class="head"><h2>Dónde plantamos</h2><button class="cm" data-sec="Mapa y sitios">Comentar esta sección</button></div>
+    <p class="intro">Un análisis satelital de ATP evaluó pasturas y cultivos de Caaguazú, Itapúa y Alto Paraná con seis criterios ecológicos y tres de factibilidad. El mapa marca dónde buscar terrenos; cada sitio se visita antes de plantar.</p>
+    <div class="figs">
+      <div><b>311</b><small>sitios prioritarios</small></div>
+      <div><b>123.200 ha</b><small>de superficie prioritaria</small></div>
+      <div><b>51</b><small>sitios para empezar en 2027</small></div>
+      <div><b>4.430</b><small>plantaciones de ATP en el mapa, 2009-2026</small></div>
+    </div>
+    <div class="links2">
+      <a class="btn pk" href="https://juanmalovera.github.io/hist-rico-plantaciones-atp/" target="_blank" rel="noopener">Abrir el mapa histórico</a>
+      <a class="btn ol" href="https://atodopulmongis04.projects.earthengine.app/view/prioridades-de-restauracion-atp-2026" target="_blank" rel="noopener">Visor de prioridades</a>
+    </div>
+  </div>
+  <figure class="photo2"><img src="foto_plantando.jpg" alt="Voluntaria de A Todo Pulmón plantando un árbol nativo" loading="lazy"><figcaption>Plantación por el aniversario de A Todo Pulmón, abril de 2026</figcaption></figure>
+</div></section>
+
+<section class="imp band" id="impacto"><div class="wrap">
+  <div class="head"><div><h2>Calculá tu impacto</h2><p class="intro" style="color:#d9ead3">Estimación con factores publicados para la restauración del Bosque Atlántico (Begliomini et al., 2026).</p></div><button class="cm" data-sec="Impacto" style="color:#cfe6c2;border-color:rgba(255,255,255,.3)">Comentar esta sección</button></div>
+  <div class="calc">
+    <div>
+      <label for="ci" style="font-size:15px;color:#cfe6c2">Árboles</label>
+      <div class="n" id="cn">20</div>
+      <input type="range" id="ci" min="1" max="1111" value="20">
+    </div>
+    <div class="res">
+      <div><b id="r1">100 kg</b><small>de CO₂ por año, en promedio</small></div>
+      <div><b id="r2">3,4 t</b><small>de CO₂ acumulado en 30 años</small></div>
+      <div><b id="r3">180 m²</b><small>de bosque restaurado</small></div>
+    </div>
+  </div>
+  <p class="note">Son estimaciones de contribución, no créditos de carbono certificados ni compensación de emisiones. Desde 2028 se reemplazan por mediciones propias.</p>
+</div></section>
+
+<section class="band" id="transparencia"><div class="wrap">
+  <div class="head"><div><h2>Transparencia</h2><p class="intro">Cuánto se planta por temporada y sitio, el estado de cada lote e informes anuales públicos.</p></div><button class="cm" data-sec="Transparencia">Comentar esta sección</button></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:20px">
+    <div>
+      <h3>Cómo se usan tus USD 8</h3>
+      <div class="split" aria-label="USD 4,34 costo directo del árbol y USD 3,66 para equipo, web y fondo de mantenimiento">
+        <div style="width:54%;background:var(--green2)">USD 4,34</div><div style="width:46%;background:var(--pink)">USD 3,66</div>
+      </div>
+      <div class="legend"><span style="--c:var(--green2)">Costo directo del árbol: plantín, plantación, 3 años de mantenimiento, reposición, cercado y monitoreo</span><span style="--c:var(--pink)">Equipo, movilidad y web; el excedente va a un fondo de mantenimiento y reserva</span></div>
+    </div>
+    <div>
+      <h3>Metas mínimas 2027-2031</h3>
+      <table><thead><tr><th>Año</th><th style="text-align:right">Árboles</th><th style="text-align:right">Hectáreas</th></tr></thead>
+      <tbody><tr><td>2027</td><td class="n">50.000</td><td class="n">45</td></tr><tr><td>2028</td><td class="n">75.000</td><td class="n">68</td></tr><tr><td>2029</td><td class="n">100.000</td><td class="n">90</td></tr><tr><td>2030</td><td class="n">125.000</td><td class="n">113</td></tr><tr><td>2031</td><td class="n">150.000</td><td class="n">135</td></tr><tr><th>Total</th><th style="text-align:right">500.000</th><th style="text-align:right">450</th></tr></tbody></table>
+    </div>
+  </div>
+</div></section>
+
+<section class="fb band" id="comentarios"><div class="wrap fbgrid">
+  <div>
+    <h2>¿Qué te parece?</h2>
+    <p class="intro">Esta es una primera versión de la página de Plantate. Dejanos tu comentario: lo leemos todo antes de lanzarla.</p>
+    <p class="note" style="margin-top:14px">También podés comentar cada sección con el botón «Comentar esta sección» o el botón flotante.</p>
+  </div>
+  <form class="formbox" id="fbForm"></form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><span class="chip" style="padding:8px 14px;margin-bottom:12px"><img class="flogo" src="logo_atp.png" alt="A Todo Pulmón Paraguay Respira"></span><br><strong>Plantate</strong> · Programa Nacional de Restauración de Bosques Nativos<br>Una iniciativa de A Todo Pulmón Paraguay Respira</div>
+  <div>Prototipo · diciembre 2026</div>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="av" id="tAv">M</div><div><p id="tTx"></p><small id="tTm"></small></div><button class="x" id="tX" aria-label="Cerrar avisos">×</button></div>
+<button class="btn pk fab" id="fab">Comentar</button>
+<div class="dlg hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><form class="formbox" id="dlgForm"></form></div>
+
+<script>
+{
+// Pegar acá la URL del Apps Script (Implementar > Aplicación web) para guardar comentarios en la planilla.
+const FEEDBACK_URL = '';
+const PRICE=8, BE=19300, GOAL=400000, SPMAX=10;
+const S={raised:98400,donors:1236,planted:4800,vol:342,land:27};
+const fmt=n=>Math.round(n).toLocaleString('es-PY');
+const dec=(n,d=1)=>n.toLocaleString('es-PY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('markBe').style.left=(BE*PRICE/GOAL*100)+'%';
+
+
+// mapa histórico animado
+(async()=>{
+  const cv=$('hmCanvas'),ctx=cv.getContext('2d'),COL=['#ffffff','#9fd36b','#f2b84b','#6cc4d4'];
+  let P,D;
+  try{[P,D]=await Promise.all([fetch('plantaciones_min.json').then(r=>r.json()),fetch('deptos_min.json').then(r=>r.json())])}
+  catch(e){$('hmCount').textContent='No se pudo cargar el mapa.';return}
+  const X0=-62.7,X1=-54.2,Y0=-27.65,Y1=-19.25,K=Math.cos(23.5*Math.PI/180);
+  let W=0,H=0,sc=1,ox=0,oy=0,base=null;
+  function proj(lon,lat){return[ox+(lon-X0)*K*sc,oy+(Y1-lat)*sc]}
+  function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    sc=Math.min(W/((X1-X0)*K),H/(Y1-Y0));ox=(W-(X1-X0)*K*sc)/2;oy=(H-(Y1-Y0)*sc)/2;
+    base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);
+    b.fillStyle='rgba(255,255,255,.07)';b.strokeStyle='rgba(255,255,255,.28)';b.lineWidth=.8;
+    for(const f of D){const polys=f.g.type==='Polygon'?[f.g.coordinates]:f.g.coordinates;b.beginPath();
+      for(const poly of polys)for(const ring of poly){ring.forEach(([x,y],i)=>{const[p,q]=proj(x,y);i?b.lineTo(p,q):b.moveTo(p,q)});b.closePath()}
+      b.fill('evenodd');b.stroke()}
+    draw()}
+  const rad=t=>Math.max(2.4,Math.min(6.5,1.8+Math.sqrt(t||1)/13));
+  let year=2009,t0=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0;
+  const deps=new Set();
+  function draw(now){
+    if(!base)return;ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);
+    const k=now?Math.min(1,(now-t0)/500):1;let n=0;deps.clear();
+    for(const r of P){if(r[3]>year)break;n++;const[p,q]=proj(r[1],r[0]);let rr=rad(r[4]);
+      const cur=r[3]===year; if(cur)rr*=0.4+0.6*k;
+      ctx.globalAlpha=cur?0.95:0.7;ctx.fillStyle=COL[r[2]];ctx.beginPath();ctx.arc(p,q,rr,0,6.283);ctx.fill();
+      if(cur&&k<1){ctx.globalAlpha=(1-k)*.6;ctx.strokeStyle='#e0559a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p,q,rr+6*k,0,6.283);ctx.stroke()}}
+    ctx.globalAlpha=1;
+    $('hmYear').textContent=year;$('hmCount').textContent=fmt(n)+' plantaciones de ATP en el mapa desde 2009';$('hmRange').value=year}
+  function loop(now){draw(now);if(now-t0>950&&playing){if(year<2026){year++;t0=now}else{playing=false;setBtn()}}if(playing||now-t0<600)raf=requestAnimationFrame(loop)}
+  function setBtn(){$('hmPlay').textContent=playing?'❚❚':'▶';$('hmPlay').setAttribute('aria-label',playing?'Pausar':'Reproducir')}
+  function play(){cancelAnimationFrame(raf);if(year>=2026)year=2009;playing=true;setBtn();t0=performance.now();raf=requestAnimationFrame(loop)}
+  $('hmPlay').onclick=()=>{if(playing){playing=false;setBtn()}else play()};
+  $('hmRange').oninput=e=>{playing=false;setBtn();year=+e.target.value;t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+  new ResizeObserver(size).observe(cv);
+  if(!playing){year=2026;setBtn()}
+  size();if(playing){t0=performance.now();raf=requestAnimationFrame(loop)}else draw();
+})();
+
+// counter
+let shown=0;
+function animate(to){const from=shown,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1200;
+  function st(t){const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$('raised').textContent='USD '+fmt(shown);if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+function render(){
+  const trees=S.raised/PRICE,pct=S.raised/GOAL*100,wait=Math.max(0,trees-S.planted);
+  animate(S.raised);
+  $('raisedTrees').textContent=fmt(trees)+' árboles aportados · '+dec(pct)+' % de la meta anual';
+  $('fill').style.width=Math.min(100,pct)+'%';$('bar').setAttribute('aria-valuenow',S.raised);
+  const st=[[fmt(S.planted),'árboles plantados'],[fmt(wait),'árboles en espera de temporada'],[dec(trees/1111),'hectáreas'],[fmt(S.donors),'aportantes'],[fmt(S.vol),'voluntarios'],[fmt(S.land),'espacios ofrecidos'],[dec(trees*5/1000)+' t','CO₂ por año, estimado']];
+  $('stats').innerHTML=st.map(([b,s])=>'<div class="stat"><b>'+b+'</b><small>'+s+'</small></div>').join('');
+  const be=BE*PRICE;
+  $('status').innerHTML=S.raised<be?'Faltan <strong>USD '+fmt(be-S.raised)+'</strong> ('+fmt((be-S.raised)/PRICE)+' árboles) para la meta mínima: lo necesario para que el programa funcione todo el año (equipo, movilidad y web).'
+    :S.raised<GOAL?'¡Pasamos la meta mínima! Cada árbol desde ahora suma al fondo de mantenimiento. Faltan <strong>USD '+fmt(GOAL-S.raised)+'</strong> para la meta anual.':'¡Meta anual cumplida! Si hay terrenos y plantines, seguimos plantando.';
+}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){render();o.disconnect()}},{threshold:.25}).observe($('contador'));
+
+// plant flow
+const SITES=[['auto','Sitio prioritario de la temporada','Lo asigna el sistema según el ranking','Sitio prioritario 2027'],['cgz','Caaguazú','14 sitios de arranque','Caaguazú'],['ita','Itapúa','18 sitios de arranque','Itapúa'],['apa','Alto Paraná','19 sitios de arranque','Alto Paraná'],['gua','Reserva Guarapí','Sitio demostrativo permanente','Reserva Guarapí']];
+let site='auto',qty=5,who='yo',gmode='new';
+$('sites').innerHTML=SITES.map(([k,b,s])=>'<button class="opt" data-s="'+k+'" aria-pressed="'+(k===site)+'"><b>'+b+'</b><small>'+s+'</small></button>').join('');
+$('sites').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;site=b.dataset.s;[...$('sites').children].forEach(o=>o.setAttribute('aria-pressed',o===b));cert()});
+function setQ(n){qty=Math.max(1,Math.min(100000,n|0||1));$('qty').value=qty;cert()}
+$('minus').onclick=()=>setQ(qty-1);$('plus').onclick=()=>setQ(qty+1);
+$('qty').addEventListener('input',e=>setQ(parseInt(e.target.value)));
+$('quick').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)setQ(+b.dataset.n)});
+$('sp').onchange=cert;$('nm').oninput=cert;$('to').oninput=cert;$('gn').oninput=cert;$('pub').onchange=cert;
+$('who').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;who=b.dataset.w;[...$('who').children].forEach(o=>o.setAttribute('aria-pressed',o===b));
+  $('wYo').classList.toggle('hide',who==='regalo');$('wRegalo').classList.toggle('hide',who!=='regalo');$('wGrupo').classList.toggle('hide',who!=='grupo');cert()});
+function single(id){$(id).addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;[...$(id).children].forEach(o=>o.setAttribute('aria-pressed',o===b));if(b.dataset.g){gmode=b.dataset.g;$('gn').placeholder=gmode==='new'?'Bosque «Promo 2026»':'Buscá por nombre o correo';$('gname').firstChild.textContent=gmode==='new'?'Nombre del bosque':'Buscar bosque'}cert()})}
+single('occ');single('gmode');
+function short(n){const p=n.trim().split(/\s+/);return p.length>1?p[0]+' '+p[1][0]+'.':p[0]}
+function cert(){
+  const nm=$('nm').value.trim()||'María González', anon=$('pub').value==='no';
+  const occ=document.querySelector('#occ [aria-pressed=true]').textContent;
+  if(who==='regalo'){$('cFor').textContent='Árboles nativos de regalo · '+occ+' · para';$('cWho').textContent=$('to').value.trim()||'Quien lo recibe'}
+  else{$('cFor').textContent='Árboles nativos plantados por';$('cWho').textContent=anon?'Aportante anónimo':short(nm)}
+  $('cN').textContent=fmt(qty);
+  const sp=$('sp').value,mix=sp.startsWith('Mezcla');
+  if(mix){$('cSp').textContent='Mezcla nativa';$('spNote').classList.add('hide')}
+  else if(qty<=SPMAX){$('cSp').textContent=sp;$('spNote').classList.add('hide')}
+  else{$('cSp').textContent=SPMAX+' '+sp+' + '+fmt(qty-SPMAX)+' mezcla nativa';$('spNote').textContent='Podés elegir la especie de hasta '+SPMAX+' árboles. Los otros '+fmt(qty-SPMAX)+' van en una mezcla nativa que arma el equipo técnico según el sitio, para que el bosque sea diverso y el vivero tenga plantines.';$('spNote').classList.remove('hide')}
+  $('cSite').textContent=SITES.find(s=>s[0]===site)[3];
+  $('cGroupL').classList.toggle('hide',who!=='grupo');$('cGroup').textContent=$('gn').value.trim()||'Bosque «Promo 2026»';
+  $('tot').textContent='USD '+fmt(qty*PRICE);$('totGs').textContent='≈ Gs '+fmt(Math.round(qty*47000/1000)*1000);
+}
+cert();
+$('go').onclick=()=>{S.raised+=qty*PRICE;S.donors++;render();
+  const place=SITES.find(s=>s[0]===site)[3].replace('Sitio prioritario 2027','el sitio prioritario 2027');
+  const nm=$('pub').value==='no'?'Alguien':short($('nm').value.trim()||'María González');
+  showToast(who==='regalo'?nm+' regaló '+fmt(qty)+(qty>1?' árboles':' árbol')+' para '+($('to').value.trim()||'un ser querido'):nm+' plantó '+fmt(qty)+(qty>1?' árboles':' árbol')+' en '+place,'ahora mismo',true);
+  document.getElementById('contador').scrollIntoView({behavior:'smooth'});};
+
+// activity toasts (ejemplo)
+const FEED=[['María G.','plantó 5 árboles en Caaguazú','hace 2 min'],['Familia R.','sumó 10 árboles al bosque «Cumple de Sofi»','hace 5 min'],['Ana P.','regaló un árbol a su mamá','hace 8 min'],['Carlos B.','se anotó para la jornada del 21 de marzo','hace 12 min'],['Un propietario','inscribió 12 ha en Itapúa','hace 20 min'],['Lucía M.','llegó al nivel Bosque: 200 árboles','hace 26 min'],['Bosque «Promo 2026»','superó los 500 árboles','hace 31 min']];
+let fi=0,muted=false,tTimer;
+function showToast(txt,tm,mine){if(muted&&!mine)return;$('tAv').textContent=txt.trim()[0];$('tTx').textContent=txt;$('tTm').textContent=tm+(mine?'':' · ejemplo');$('toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').classList.remove('on'),5200)}
+function next(){const f=FEED[fi++%FEED.length];showToast(f[0]+' '+f[1],f[2])}
+setTimeout(next,2500);setInterval(next,9000);
+$('tX').onclick=()=>{muted=true;$('toast').classList.remove('on')};
+
+// levels & rankings
+const LV=[['Semilla','1 árbol','Certificado y ficha'],['Brote','5 árboles','Insignia y nombre en el bosque'],['Plantín','20 árboles o 1 jornada','Invitación prioritaria a jornadas'],['Árbol','50 árboles','Descuento en la tienda'],['Bosque','200 árboles','Visita guiada a un sitio'],['Coloso','1.000 árboles o 3 años de socio','Reconocimiento en la gala de ATP']];
+$('levels').innerHTML=LV.map(([b,r,t],i)=>'<div class="lvl" style="border-top:4px solid hsl('+(95+i*8)+' 45% '+(58-i*6)+'%)"><b>'+b+'</b><small>'+r+'</small><i>'+t+'</i></div>').join('');
+const RG=[['Bosque «Promo 2026»',1240],['Bosque «Club de corredores»',860],['Bosque «Cumple de Sofi»',415],['Bosque «Oficina centro»',300]];
+const RC=[['Ciudad: Asunción',3120],['Ciudad: Encarnación',1480],['Ciudad: Ciudad del Este',1210]];
+const rk=(a)=>a.map(([n,v],i)=>'<li><span class="r">'+(i+1)+'</span><div>'+esc(n)+'<div class="bar2" style="width:'+(v/a[0][1]*100)+'%"></div></div><b>'+fmt(v)+'</b></li>').join('');
+$('rankG').innerHTML=rk(RG);$('rankC').innerHTML=rk(RC);
+
+// impact
+function imp(){const n=+$('ci').value;$('cn').textContent=fmt(n);const y=n*5;$('r1').textContent=y>=1000?dec(y/1000)+' t':fmt(y)+' kg';const a=n*170;$('r2').textContent=a>=1000?dec(a/1000)+' t':fmt(a)+' kg';$('r3').textContent=n*9>=10000?dec(n*9/10000,2)+' ha':fmt(n*9)+' m²'}
+$('ci').oninput=imp;imp();
+
+// feedback
+const SECS=['General','Plantá un árbol','Contador y metas','Seguimiento del árbol','Otras formas de sumarte','Bosques grupales y niveles','Empresas','Mapa y sitios','Impacto','Transparencia','Diseño y fotos'];
+function formHTML(id,title,close){return (title?'<h3 id="dlgT">'+title+'</h3>':'')+
+ '<div class="grid2"><label class="fld">Tu nombre (opcional)<input name="nombre" autocomplete="name"></label><label class="fld">Sección<select name="seccion">'+SECS.map(s=>'<option>'+s+'</option>').join('')+'</select></label></div>'+
+ '<div class="fld">¿Qué te parece?<div class="stars" data-v="0">'+[1,2,3,4,5].map(n=>'<button type="button" aria-pressed="false" aria-label="'+n+' de 5">'+n+'</button>').join('')+'</div></div>'+
+ '<label class="fld">Comentario<textarea name="comentario" required placeholder="Qué te gusta, qué cambiarías, qué falta…"></textarea></label>'+
+ '<div class="row"><button class="btn pk" type="submit">Enviar comentario</button>'+(close?'<button class="btn ol" type="button" data-close>Cerrar</button>':'')+'</div><p class="msg" aria-live="polite"></p>'}
+function wire(f){f.querySelector('.stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.parentNode;w.dataset.v=b.textContent;[...w.children].forEach(o=>o.setAttribute('aria-pressed',+o.textContent<=+b.textContent))});
+  f.addEventListener('submit',async e=>{e.preventDefault();const m=f.querySelector('.msg'),fd=new URLSearchParams(new FormData(f));fd.set('valor',f.querySelector('.stars').dataset.v);fd.set('pagina',location.href);
+    if(!f.comentario.value.trim()){m.textContent='Escribí un comentario antes de enviar.';return}
+    if(!FEEDBACK_URL){m.textContent='Los comentarios todavía no están conectados a la planilla de ATP. Se activan al publicar la página.';return}
+    m.textContent='Enviando…';
+    try{await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',body:fd});m.textContent='¡Gracias! Tu comentario llegó al equipo de ATP.';f.comentario.value='';}
+    catch(err){m.textContent='No se pudo enviar. Probá de nuevo en un rato.'}});
+  const c=f.querySelector('[data-close]');if(c)c.onclick=()=>$('dlg').classList.add('hide');}
+$('fbForm').innerHTML=formHTML('fb','',false);wire($('fbForm'));
+$('dlgForm').innerHTML=formHTML('dlg','Comentar',true);wire($('dlgForm'));
+function openDlg(sec){$('dlg').classList.remove('hide');$('dlgForm').seccion.value=sec||'General';$('dlgForm').querySelector('.msg').textContent='';$('dlgForm').comentario.focus()}
+document.querySelectorAll('.cm').forEach(b=>b.onclick=()=>openDlg(b.dataset.sec));
+$('fab').onclick=()=>openDlg('General');
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('dlg').classList.add('hide')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.add('hide')});
+}
+</script>
+</body>
+</html>
